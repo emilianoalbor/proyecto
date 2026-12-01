@@ -34,15 +34,14 @@ namespace proyectoo
 		{
 			if(txtContraseña.Text != "1234")
 			{
-			   MessageBox.Show("Contraseña incorrecta");
+			    MessageBox.Show("Contraseña incorrecta");
 			}
 			else if(txtContraseña.Text == "1234")
 			{
 			   INICIO f = new INICIO();
-			    f.Show();
-			    this.Hide();
-		   }
+			   f.Show();
+			   this.Hide();
 		}
 	}
 }
-
+}

@@ -31,7 +31,7 @@ namespace proyectoo
 		
 		void Button1Click(object sender, EventArgs e)
 		{
-			PRODUCTOS t = new PRODUCTOS();
+			INICIO t = new INICIO();
 			t.Show();
 			this.Hide();
 		}
