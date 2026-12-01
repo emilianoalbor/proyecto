@@ -32,16 +32,16 @@ namespace proyectoo
 		
 		void Button1Click(object sender, EventArgs e)
 		{
-			if(txtContraseña.Text != "1234")
-			{
-			    MessageBox.Show("Contraseña incorrecta");
-			}
-			else if(txtContraseña.Text == "1234")
-			{
-			    INICIO f = new INICIO();
-			    f.Show();
-			    this.Hide();
-			}
+			//if(txtContraseña.Text != "1234")
+			//{
+			  //  MessageBox.Show("Contraseña incorrecta");
+			//}
+			//else if(txtContraseña.Text == "1234")
+			//{
+			   // INICIO f = new INICIO();
+			    //f.Show();
+			    //this.Hide();
 		}
 	}
 }
+
