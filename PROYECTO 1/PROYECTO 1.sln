@@ -1,0 +1,18 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+# SharpDevelop 4.4
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PROYECTO 1", "PROYECTO 1\PROYECTO 1.csproj", "{EC445549-2095-4C49-93F2-1A057913C510}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EC445549-2095-4C49-93F2-1A057913C510}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC445549-2095-4C49-93F2-1A057913C510}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC445549-2095-4C49-93F2-1A057913C510}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC445549-2095-4C49-93F2-1A057913C510}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+EndGlobal
