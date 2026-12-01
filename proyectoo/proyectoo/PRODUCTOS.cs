@@ -36,9 +36,9 @@ namespace proyectoo
 		
 		void BtnAgregarClick(object sender, EventArgs e)
 		{
-			//AGREGAR-Y-MODIFICAR e = new AGREGAR-Y--MODIFICAR;
-			//e.Show();
-			//this.Hide();
+			AGREGAR_Y_MODIFICAR t = new AGREGAR_Y_MODIFICAR();
+			t.Show();
+			this.Hide();
 		}
 	}
 }
