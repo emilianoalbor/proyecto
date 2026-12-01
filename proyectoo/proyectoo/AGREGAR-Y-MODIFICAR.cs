@@ -31,9 +31,9 @@ namespace proyectoo
 		
 		void Button2Click(object sender, EventArgs e)
 		{
-			PRODUCTOS t = new PRODUCTOS();
-             t.Show();
-             this.Hide();
+			//PRODUCTOS t = new PRODUCTOS();
+            //t.Show();
+            //this.Hide();
 		}
 	}
 }
