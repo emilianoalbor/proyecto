@@ -33,7 +33,7 @@ namespace proyectoo
 		{
 			PRODUCTOS t = new PRODUCTOS();
 			t.Show();
-			this.Hide
+			this.Hide();
 		}
 	}
 }
