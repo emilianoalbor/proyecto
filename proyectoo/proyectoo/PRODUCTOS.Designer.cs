@@ -36,20 +36,45 @@ namespace proyectoo
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.dataGridView1 = new System.Windows.Forms.DataGridView();
+			this.dgvTabla = new System.Windows.Forms.DataGridView();
+			this.Clave = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Precio = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.btnAgregar = new System.Windows.Forms.Button();
 			this.btnModificar = new System.Windows.Forms.Button();
 			this.btnEliminar = new System.Windows.Forms.Button();
-			((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+			((System.ComponentModel.ISupportInitialize)(this.dgvTabla)).BeginInit();
 			this.SuspendLayout();
 			// 
-			// dataGridView1
+			// dgvTabla
 			// 
-			this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dataGridView1.Location = new System.Drawing.Point(12, 12);
-			this.dataGridView1.Name = "dataGridView1";
-			this.dataGridView1.Size = new System.Drawing.Size(260, 175);
-			this.dataGridView1.TabIndex = 0;
+			this.dgvTabla.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			this.dgvTabla.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+									this.Clave,
+									this.Nombre,
+									this.Precio});
+			this.dgvTabla.Location = new System.Drawing.Point(12, 12);
+			this.dgvTabla.Name = "dgvTabla";
+			this.dgvTabla.Size = new System.Drawing.Size(260, 175);
+			this.dgvTabla.TabIndex = 0;
+			// 
+			// Clave
+			// 
+			this.Clave.HeaderText = "Clave";
+			this.Clave.Name = "Clave";
+			this.Clave.Width = 75;
+			// 
+			// Nombre
+			// 
+			this.Nombre.HeaderText = "Nombre";
+			this.Nombre.Name = "Nombre";
+			this.Nombre.Width = 75;
+			// 
+			// Precio
+			// 
+			this.Precio.HeaderText = "Precio";
+			this.Precio.Name = "Precio";
+			this.Precio.Width = 75;
 			// 
 			// btnAgregar
 			// 
@@ -69,6 +94,7 @@ namespace proyectoo
 			this.btnModificar.TabIndex = 2;
 			this.btnModificar.Text = "Modificar";
 			this.btnModificar.UseVisualStyleBackColor = true;
+			this.btnModificar.Click += new System.EventHandler(this.BtnModificarClick);
 			// 
 			// btnEliminar
 			// 
@@ -88,15 +114,18 @@ namespace proyectoo
 			this.Controls.Add(this.btnEliminar);
 			this.Controls.Add(this.btnModificar);
 			this.Controls.Add(this.btnAgregar);
-			this.Controls.Add(this.dataGridView1);
+			this.Controls.Add(this.dgvTabla);
 			this.Name = "PRODUCTOS";
 			this.Text = "PRODUCTOS";
-			((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.dgvTabla)).EndInit();
 			this.ResumeLayout(false);
 		}
+		private System.Windows.Forms.DataGridViewTextBoxColumn Precio;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
+		private System.Windows.Forms.DataGridViewTextBoxColumn Clave;
 		private System.Windows.Forms.Button btnEliminar;
 		private System.Windows.Forms.Button btnModificar;
 		private System.Windows.Forms.Button btnAgregar;
-		private System.Windows.Forms.DataGridView dataGridView1;
+		public System.Windows.Forms.DataGridView dgvTabla;
 	}
 }

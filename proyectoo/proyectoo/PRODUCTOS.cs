@@ -1,44 +1,46 @@
-﻿/*
- * Created by SharpDevelop.
- * User: CC2_PC01
- * Date: 01/12/2026
- * Time: 08:16 a. m.
- * 
- * To change this template use Tools | Options | Coding | Edit Standard Headers.
- */
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace proyectoo
 {
-	/// <summary>
-	/// Description of PRODUCTOS.
-	/// </summary>
 	public partial class PRODUCTOS : Form
 	{
 		public PRODUCTOS()
 		{
-			//
-			// The InitializeComponent() call is required for Windows Forms designer support.
-			//
 			InitializeComponent();
-			
-			//
-			// TODO: Add constructor code after the InitializeComponent() call.
-			//
 		}
 		
 		void BtnEliminarClick(object sender, EventArgs e)
 		{
-			MessageBox.Show("deseas eliminar");
+			if (dgvTabla.CurrentRow != null && !dgvTabla.CurrentRow.IsNewRow)
+			{
+				dgvTabla.Rows.RemoveAt(dgvTabla.CurrentRow.Index);
+			}
+			else
+			{
+				MessageBox.Show("Selecciona fila que deseas eliminar.");
+			}
 		}
 		
 		void BtnAgregarClick(object sender, EventArgs e)
 		{
-			AGREGAR_Y_MODIFICAR t = new AGREGAR_Y_MODIFICAR();
-			t.Show();
-			this.Hide();
+			AGREGAR_Y_MODIFICAR ventana = new AGREGAR_Y_MODIFICAR(this);
+			ventana.ShowDialog();
+		}
+		
+		void BtnModificarClick(object sender, EventArgs e)
+		{
+			if (dgvTabla.CurrentRow != null && !dgvTabla.CurrentRow.IsNewRow)
+			{
+				int indice = dgvTabla.CurrentRow.Index;
+				AGREGAR_Y_MODIFICAR ventana = new AGREGAR_Y_MODIFICAR(this, indice);
+				ventana.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Selecciona la fila que deseas modificar.");
+			}
 		}
 	}
 }
