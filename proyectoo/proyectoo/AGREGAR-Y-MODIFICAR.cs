@@ -1,39 +1,64 @@
-﻿/*
- * Creado por SharpDevelop.
- * Usuario: CC2_PC02
- * Fecha: 01/12/2026
- * Hora: 08:19 a. m.
- * 
- * Para cambiar esta plantilla use Herramientas | Opciones | Codificación | Editar Encabezados Estándar
- */
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace proyectoo
 {
-	/// <summary>
-	/// Description of AGREGAR_Y_MODIFICAR.
-	/// </summary>
 	public partial class AGREGAR_Y_MODIFICAR : Form
 	{
-		public AGREGAR_Y_MODIFICAR()
+		PRODUCTOS formPrincipal;
+		int filaSeleccionada = -1;
+		
+		// Constructor para AGREGAR
+		public AGREGAR_Y_MODIFICAR(PRODUCTOS frm)
 		{
-			//
-			// The InitializeComponent() call is required for Windows Forms designer support.
-			//
 			InitializeComponent();
+			formPrincipal = frm;
+		}
+		
+		// Constructor para MODIFICAR
+		public AGREGAR_Y_MODIFICAR(PRODUCTOS frm, int indiceFila)
+		{
+			InitializeComponent();
+			formPrincipal = frm;
+			filaSeleccionada = indiceFila;
 			
-			//
-			// TODO: Add constructor code after the InitializeComponent() call.
-			//
+			// Cargar datos usando validación clásica compatible con SharpDevelop
+			if (formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[0].Value != null)
+				txtClave.Text = formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[0].Value.ToString();
+				
+			if (formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[1].Value != null)
+				txtNombre.Text = formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[1].Value.ToString();
+				
+			if (formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[2].Value != null)
+				txtPrecio.Text = formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[2].Value.ToString();
+			
+			btnAgregar.Text = "Guardar";
 		}
 		
 		void Button2Click(object sender, EventArgs e)
+		{   
+			this.Close();
+		}
+		
+		void BtnAgregarClick(object sender, EventArgs e)
 		{
-			PRODUCTOS t = new PRODUCTOS();
-            t.Show();
-           	this.Hide();
+			if (filaSeleccionada == -1)
+			{
+				formPrincipal.dgvTabla.Rows.Add(
+					txtClave.Text, 
+					txtNombre.Text, 
+					txtPrecio.Text
+				);
+			}
+			else
+			{
+				formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[0].Value = txtClave.Text;
+				formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[1].Value = txtNombre.Text;
+				formPrincipal.dgvTabla.Rows[filaSeleccionada].Cells[2].Value = txtPrecio.Text;
+			}
+			
+			this.Close();
 		}
 	}
 }
